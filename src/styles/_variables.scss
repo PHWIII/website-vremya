@@ -1,0 +1,36 @@
+// ── Цвета ─────────────────────────────────────────
+$green: #00674f;
+$green-dark: #004c3b;
+$ink: #222;
+$paper: #fafafa;
+$beige: #f4f3ee;
+$beige-deep: #f1f0e9;
+$gold: #d3af37;
+$graphite: #222;
+
+$text-soft: #9a9993;
+$text-faint: #c4c3be;
+$border: rgba(34, 34, 34, .14);
+$border-strong: #d4d4d0;
+
+// ── Шрифты ────────────────────────────────────────
+// В Gatchina нет знака ₽ и ², их подхватывает Manrope
+$serif: 'Gatchina', 'Manrope', Georgia, serif;
+$sans: 'Manrope', Arial, sans-serif;
+
+// ── Брейкпоинты ───────────────────────────────────
+$bp-tablet: 1000px;
+$bp-mobile: 700px;
+
+:root {
+  --green: #{$green};
+  --green-dark: #{$green-dark};
+  --ink: #{$ink};
+  --paper: #{$paper};
+  --gold: #{$gold};
+  --line: #{$border};
+  --muted: #77766f;
+  --serif: #{$serif};
+  --sans: #{$sans};
+  --wrap: 1240px;
+}

@@ -1,0 +1,855 @@
+@use 'variables' as *;
+@use 'mixins' as *;
+
+// Страница «Бронирование»
+
+.booking-layout {
+  display: grid;
+  grid-template-columns: minmax(0,1fr) 320px;
+  gap: 7%;
+  align-items: start;
+  background: $paper;
+  padding-top: 75px;
+}
+
+.booking-main {
+  min-width: 0;
+}
+
+.booking-step {
+  display: flex;
+  align-items: flex-start;
+  gap: 18px;
+  margin: 0 0 22px;
+}
+
+.booking-step>span {
+  font-family: var(--serif);
+  font-size: 30px;
+  color: var(--gold);
+  line-height: 1;
+}
+
+.booking-step h2 {
+  font-size: 30px;
+  margin: 0 0 6px;
+}
+
+.booking-step p {
+  font-size: 10px;
+  color: #888;
+  margin: 0;
+}
+
+.hall-choices {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin-bottom: 48px;
+}
+
+.hall-choice {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  border: 1px solid var(--line);
+  padding: 9px;
+  cursor: pointer;
+  transition: border .2s,background .2s;
+  position: relative;
+}
+
+.hall-choice:has(input:checked) {
+  border-color: var(--green);
+  background: #f2f6f3;
+}
+
+.hall-choice>input {
+  position: absolute;
+  opacity: 0;
+}
+
+.choice-image {
+  width: 68px;
+  height: 62px;
+  flex-shrink: 0;
+  overflow: hidden;
+}
+
+.choice-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.choice-copy {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.choice-copy b {
+  font-family: var(--serif);
+  font-size: 19px;
+  font-weight: 400;
+}
+
+.choice-copy small {
+  font-size: 8px;
+  color: #888;
+}
+
+.hall-choice strong {
+  margin-left: auto;
+  white-space: nowrap;
+  font-size: 10px;
+  color: var(--green);
+}
+
+.hall-choice strong small {
+  font-size: 8px;
+  font-weight: 400;
+  color: #888;
+}
+
+.hall-choice>i {
+  width: 13px;
+  height: 13px;
+  border: 1px solid #bbb;
+  border-radius: 50%;
+  margin: 0 5px;
+}
+
+.hall-choice:has(input:checked)>i {
+  border: 4px solid var(--green);
+}
+
+.calendar-wrap {
+  border: 1px solid var(--line);
+  padding: 22px 25px 17px;
+  margin-bottom: 20px;
+}
+
+.calendar-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 20px;
+}
+
+.calendar-head button {
+  border: 0;
+  background: #f3f2ec;
+  width: 32px;
+  height: 32px;
+  color: var(--green);
+  font-size: 17px;
+}
+
+.calendar-head h3 {
+  font-size: 24px;
+  text-transform: capitalize;
+  margin: 0;
+}
+
+.calendar-grid {
+  display: grid;
+  grid-template-columns: repeat(7,1fr);
+  gap: 7px;
+  text-align: center;
+}
+
+.weekday {
+  font-size: 8px;
+  letter-spacing: .1em;
+  color: #999;
+  padding: 7px 0;
+}
+
+.day-empty {
+  height: 39px;
+}
+
+.calendar-day {
+  border: 0;
+  background: transparent;
+  height: 39px;
+  position: relative;
+  font-size: 11px;
+  color: #3e3e39;
+  border-radius: 50%;
+  transition: background .2s,color .2s;
+}
+
+.calendar-day:not(:disabled):hover {
+  background: #e8eee9;
+}
+
+.calendar-day i {
+  position: absolute;
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: var(--gold);
+  bottom: 4px;
+  left: calc(50% - 2px);
+}
+
+.calendar-day.is-selected {
+  background: var(--green);
+  color: #fff;
+}
+
+.calendar-day.is-selected i {
+  background: var(--gold);
+}
+
+.calendar-day.is-old,
+.calendar-day.is-full {
+  color: #c6c5bf;
+  text-decoration: line-through;
+}
+
+.calendar-legend {
+  display: flex;
+  gap: 18px;
+  margin-top: 17px;
+  font-size: 8px;
+  color: #888;
+}
+
+.calendar-legend span {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.calendar-legend i {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--gold);
+}
+
+.calendar-legend .legend-full {
+  background: #d2d2ce;
+}
+
+.calendar-legend .legend-selected {
+  background: var(--green);
+}
+
+.time-panel {
+  margin-bottom: 48px;
+}
+
+.time-panel-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 14px;
+}
+
+.time-panel-head h3 {
+  font-size: 22px;
+  margin: 0;
+}
+
+.selected-date-label {
+  font-size: 9px;
+  color: #888;
+}
+
+.time-slots {
+  display: grid;
+  grid-template-columns: repeat(4,1fr);
+  gap: 8px;
+}
+
+.time-slot {
+  border: 1px solid var(--line);
+  background: $paper;
+  padding: 12px 5px;
+  font-size: 10px;
+  color: var(--green);
+  transition: all .2s;
+}
+
+.time-slot:hover,
+.time-slot.is-selected {
+  background: var(--green);
+  border-color: var(--green);
+  color: #fff;
+}
+
+.time-slot small {
+  display: block;
+  font-size: 7px;
+  color: inherit;
+  opacity: .7;
+}
+
+.time-slot.is-taken {
+  background: #f3f2ef;
+  color: #b9b8b2;
+  text-decoration: line-through;
+  cursor: not-allowed;
+}
+
+.empty-hint {
+  font-size: 11px;
+  color: #999;
+  padding: 15px 0;
+}
+
+.photographer-select {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 48px;
+}
+
+.photographer-select label {
+  cursor: pointer;
+}
+
+.photographer-select input {
+  position: absolute;
+  opacity: 0;
+}
+
+.photographer-select span {
+  display: block;
+  padding: 9px 13px;
+  border: 1px solid var(--line);
+  font-size: 9px;
+  color: #68675f;
+}
+
+.photographer-select input:checked+span {
+  background: var(--green);
+  border-color: var(--green);
+  color: #fff;
+}
+
+.booking-form {
+  display: grid;
+  gap: 16px;
+}
+
+// Подписи полей (общие для формы брони и окна редактирования в админке)
+.booking-form label,
+.edit-dialog label {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  font-size: 10px;
+  font-weight: 400;
+  letter-spacing: .06em;
+  color: $text-soft;
+}
+
+// Поля ввода
+.booking-form input:not([type='checkbox']),
+.booking-form textarea,
+.edit-dialog input,
+.edit-dialog select {
+  width: 100%;
+  border: 1px solid #c8c8c4;
+  background: $paper;
+  padding: 13px 14px;
+  outline: none;
+  border-radius: 0;
+  font-size: 11px;
+  font-weight: 300;
+  letter-spacing: .06em;
+  color: var(--ink);
+  resize: vertical;
+  transition: border-color .2s;
+
+  &::placeholder {
+    color: #b3b3ae;
+  }
+}
+
+.booking-form input:focus,
+.booking-form textarea:focus,
+.edit-dialog input:focus,
+.edit-dialog select:focus {
+  border-color: var(--green);
+}
+
+.form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+}
+
+.optional {
+  font-size: 8px;
+  color: #aaa;
+  font-weight: 400;
+}
+
+.check-label {
+  display: flex!important;
+  flex-direction: row!important;
+  align-items: flex-start;
+  gap: 10px!important;
+  font-weight: 400!important;
+  color: #b5b5b0!important;
+  line-height: 1.6;
+}
+
+.check-label input {
+  accent-color: var(--green);
+  margin-top: 2px;
+}
+
+.submit-booking {
+  width: 100%;
+  border: 0;
+  margin-top: 5px;
+}
+
+.form-note {
+  font-size: 8px;
+  color: #c0c0bb;
+  text-align: center;
+  margin: 0;
+}
+
+.booking-summary {
+  position: sticky;
+  top: 115px;
+  background: #f2f0e9;
+  padding: 27px 25px;
+}
+
+.summary-top {
+  border-bottom: 1px solid var(--line);
+  padding-bottom: 22px;
+}
+
+.summary-top .eyebrow {
+  color: var(--gold);
+}
+
+.summary-clock {
+  width: 48px;
+  height: 48px;
+  border: 1px solid var(--gold);
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  color: var(--green);
+  margin: 23px 0 17px;
+
+  svg {
+    display: block;
+    width: 24px;
+    height: 24px;
+  }
+}
+
+.summary-top h3 {
+  font-size: 29px;
+  margin: 0 0 9px;
+}
+
+.summary-top p {
+  font-size: 9px;
+  color: #85837b;
+  margin: 0;
+}
+
+.summary-details {
+  padding: 20px 0;
+  display: grid;
+  gap: 14px;
+}
+
+.summary-details div {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.summary-details span,
+.summary-total>span {
+  font-size: 8px;
+  color: #999;
+  text-transform: uppercase;
+  letter-spacing: .1em;
+}
+
+.summary-details b {
+  font-size: 11px;
+  font-weight: 400;
+}
+
+.summary-total {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-top: 1px solid var(--line);
+  padding-top: 18px;
+}
+
+.summary-total strong {
+  font-family: var(--serif);
+  font-size: 26px;
+  color: var(--green);
+  font-weight: 400;
+}
+
+.summary-foot {
+  border-top: 1px solid var(--line);
+  margin-top: 18px;
+  padding-top: 15px;
+  font-size: 8px;
+  color: #89877e;
+  line-height: 1.8;
+}
+
+.my-bookings {
+  background: #f7f6f1;
+  padding-top: 80px;
+}
+
+.my-bookings .section-heading {
+  margin-bottom: 24px;
+}
+
+.my-bookings .section-heading h2 {
+  font-size: 44px;
+  margin-top: 15px;
+}
+
+.my-bookings-caption {
+  font-size: 9px;
+  color: #999;
+}
+
+.my-booking {
+  display: grid;
+  grid-template-columns: 1.5fr 1fr .8fr auto;
+  align-items: center;
+  gap: 15px;
+  background: $paper;
+  border: 1px solid var(--line);
+  padding: 15px 18px;
+  margin-bottom: 8px;
+}
+
+.my-booking>div {
+  display: flex;
+  flex-direction: column;
+}
+
+.my-booking b {
+  font-family: var(--serif);
+  font-size: 20px;
+  font-weight: 400;
+}
+
+.my-booking span,
+.my-booking small {
+  font-size: 9px;
+  color: #888;
+}
+
+.my-booking>strong {
+  font-size: 12px;
+  color: var(--green);
+}
+
+.my-booking button {
+  border: 0;
+  background: transparent;
+  font-size: 23px;
+  color: #999;
+}
+
+.status {
+  display: inline-block;
+  padding: 6px 9px;
+  font-size: 8px;
+  white-space: nowrap;
+}
+
+.status-pending {
+  background: #f7f0db;
+  color: #947319;
+}
+
+.status-confirmed {
+  background: #e4f0e9;
+  color: #176044;
+}
+
+.status-cancelled {
+  background: #f4e7e4;
+  color: #a64e3c;
+}
+
+@include tablet {
+  .booking-layout {
+    grid-template-columns: minmax(0,1fr) 280px;
+    gap: 4%;
+  }
+
+
+  .hall-choice {
+    gap: 8px;
+  }
+
+
+  .choice-image {
+    width: 55px;
+  }
+
+
+  .hall-choice strong {
+    font-size: 9px;
+  }
+
+
+}
+
+@include mobile {
+  .booking-layout {
+    display: flex;
+    flex-direction: column;
+    padding-top: 50px;
+    gap: 30px;
+  }
+
+
+  .booking-main {
+    width: 100%;
+  }
+
+
+  .booking-step {
+    gap: 13px;
+    margin-bottom: 17px;
+  }
+
+
+  .booking-step>span {
+    font-size: 25px;
+  }
+
+
+  .booking-step h2 {
+    font-size: 26px;
+  }
+
+
+  .hall-choices {
+    grid-template-columns: 1fr;
+    gap: 8px;
+    margin-bottom: 38px;
+  }
+
+
+  .hall-choice {
+    padding: 8px;
+  }
+
+
+  .choice-image {
+    width: 65px;
+    height: 58px;
+  }
+
+
+  .choice-copy b {
+    font-size: 18px;
+  }
+
+
+  .calendar-wrap {
+    padding: 15px 12px;
+  }
+
+
+  .calendar-grid {
+    gap: 3px;
+  }
+
+
+  .calendar-day,
+  .day-empty {
+    height: 37px;
+  }
+
+
+  .calendar-head h3 {
+    font-size: 21px;
+  }
+
+
+  .calendar-legend {
+    gap: 10px;
+    font-size: 7px;
+  }
+
+
+  .time-panel-head {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 5px;
+  }
+
+
+  .time-slots {
+    grid-template-columns: repeat(3,1fr);
+  }
+
+
+  .photographer-select {
+    gap: 6px;
+    margin-bottom: 38px;
+  }
+
+
+  .photographer-select span {
+    padding: 8px 10px;
+    font-size: 8px;
+  }
+
+
+  .form-row {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+
+
+  .booking-summary {
+    position: static;
+    width: 100%;
+    order: -1;
+    padding: 20px;
+  }
+
+
+  .summary-clock {
+    margin: 15px 0 12px;
+  }
+
+
+  .summary-top h3 {
+    font-size: 25px;
+  }
+
+
+  .summary-details {
+    grid-template-columns: 1fr 1fr;
+  }
+
+
+  .summary-total strong {
+    font-size: 24px;
+  }
+
+
+  .my-bookings {
+    padding-top: 55px;
+  }
+
+
+  .my-bookings .section-heading {
+    align-items: start;
+    flex-direction: column;
+  }
+
+
+  .my-bookings .section-heading h2 {
+    font-size: 39px;
+  }
+
+
+  .my-booking {
+    grid-template-columns: 1fr auto;
+    gap: 8px;
+    padding: 13px;
+  }
+
+
+  .my-booking>strong {
+    grid-column: 1;
+  }
+
+
+  .my-booking .status {
+    grid-column: 2;
+    grid-row: 1;
+  }
+
+
+  .my-booking button {
+    grid-column: 2;
+    grid-row: 2;
+  }
+
+
+}
+
+
+// Мобильная версия: крупнее подписи в карточке «Ваша бронь»
+@include mobile {
+  .summary-details b {
+    font-size: 15px;
+  }
+
+  .summary-details span,
+  .summary-top p {
+    font-size: 12px;
+  }
+
+  .summary-top h3 {
+    font-size: 30px;
+  }
+}
+
+// Мобильная версия: поля крупнее, как на макете
+@include mobile {
+  .booking-form {
+    gap: 22px;
+  }
+
+  .booking-form label,
+  .edit-dialog label {
+    font-size: 14px;
+    gap: 10px;
+  }
+
+  .booking-form input:not([type='checkbox']),
+  .booking-form textarea,
+  .edit-dialog input,
+  .edit-dialog select {
+    padding: 17px 16px;
+    font-size: 16px;
+  }
+
+  .optional {
+    font-size: 11px;
+  }
+
+  .check-label {
+    font-size: 14px;
+    line-height: 1.6;
+  }
+
+  .check-label input {
+    width: 20px;
+    height: 20px;
+    flex: 0 0 20px;
+  }
+
+  .form-note {
+    font-size: 11px;
+  }
+}

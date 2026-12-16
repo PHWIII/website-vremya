@@ -1,0 +1,124 @@
+@use 'variables' as *;
+@use 'mixins' as *;
+
+// ── Залы на главной ───────────────────────────────
+.halls-section {
+  background: $beige;
+}
+
+.hall-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 25px;
+
+  @include tablet {
+    gap: 15px;
+  }
+
+  @include mobile {
+    grid-template-columns: 1fr;
+    gap: 20px;
+
+    // на мобильной версии показываем два зала
+    .hall-card:nth-child(n + 3) {
+      display: none;
+    }
+  }
+}
+
+// ── Страница «Залы» ───────────────────────────────
+.all-halls {
+  background: $paper;
+}
+
+.hall-list {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 38px 26px;
+
+  .hall-card {
+    border: 1px solid $border-strong;
+
+    &:nth-child(even) {
+      transform: translateY(55px);
+    }
+  }
+
+  .hall-photo {
+    height: 330px;
+  }
+
+  .hall-info > p {
+    min-height: 64px;
+  }
+
+  @include mobile {
+    grid-template-columns: 1fr;
+    gap: 22px;
+
+    .hall-card:nth-child(even) {
+      transform: none;
+    }
+
+    .hall-photo {
+      height: 245px;
+    }
+  }
+}
+
+.equipment-note {
+  margin-top: 120px;
+  padding: 32px;
+  border: 1px solid $border-strong;
+  display: flex;
+  align-items: center;
+  gap: 25px;
+
+  h3 {
+    font-size: 24px;
+    margin-bottom: 7px;
+  }
+
+  p {
+    font-size: 12px;
+    color: $text-soft;
+    margin: 0;
+    max-width: 470px;
+  }
+
+  .text-link {
+    margin-left: auto;
+    white-space: nowrap;
+  }
+
+  @include mobile {
+    margin-top: 45px;
+    padding: 22px;
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 12px;
+
+    h3 {
+      font-size: 22px;
+    }
+
+    p {
+      font-size: 16px;
+    }
+
+    .text-link {
+      grid-column: 2;
+      margin: 5px 0 0;
+      font-size: 15px;
+    }
+  }
+}
+
+.equipment-symbol {
+  font-size: 38px;
+  color: var(--gold);
+
+  @include mobile {
+    font-size: 28px;
+  }
+}

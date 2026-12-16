@@ -1,0 +1,269 @@
+@use 'variables' as *;
+@use 'mixins' as *;
+
+// ── Карточка зала ─────────────────────────────────
+.hall-card {
+  background: $paper;
+  min-width: 0;
+
+  &:hover {
+    .hall-photo img {
+      transform: scale(1.055);
+    }
+
+    .round-arrow {
+      transform: rotate(45deg);
+    }
+  }
+}
+
+.hall-photo {
+  display: block;
+  position: relative;
+  height: 260px;
+  overflow: hidden;
+  background: #e8e4da;
+
+  img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform .8s cubic-bezier(.2, .7, .2, 1);
+  }
+
+  @include tablet {
+    height: 220px;
+  }
+
+  @include mobile {
+    height: 245px;
+  }
+}
+
+.photo-index {
+  position: absolute;
+  left: 17px;
+  top: 17px;
+  background: #d9d9d8;
+  color: #9a9a96;
+  padding: 7px 10px;
+  font-size: 9px;
+  letter-spacing: .14em;
+
+  @include mobile {
+    font-size: 11px;
+    padding: 9px 14px;
+  }
+}
+
+.round-arrow {
+  position: absolute;
+  right: 15px;
+  bottom: 15px;
+  width: 38px;
+  height: 38px;
+  background: var(--green);
+  color: var(--gold);
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-size: 18px;
+  opacity: 0;
+  transition: transform .3s, opacity .3s;
+
+  // на десктопе стрелка появляется при наведении, на мобильном видна всегда
+  .hall-card:hover & {
+    opacity: 1;
+  }
+
+  @include mobile {
+    opacity: 1;
+    width: 46px;
+    height: 46px;
+    font-size: 22px;
+  }
+}
+
+.hall-info {
+  padding: 24px 23px 26px;
+
+  h3 {
+    font-size: clamp(28px, 2.4vw, 36px);
+    margin: 9px 0 12px;
+  }
+
+  > p {
+    font-size: 14px;
+    line-height: 1.8;
+    color: $text-soft;
+    min-height: 80px;
+  }
+
+  .eyebrow {
+    font-weight: 700;
+  }
+
+  .text-link {
+    margin-top: 20px;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: .16em;
+  }
+
+  @include tablet {
+    padding: 18px;
+
+    > p {
+      min-height: 105px;
+    }
+  }
+
+  @include mobile {
+    padding: 26px 24px 34px;
+
+    h3 {
+      font-size: 34px;
+    }
+
+    .eyebrow {
+      font-size: 13px;
+      letter-spacing: .2em;
+    }
+
+    > p {
+      font-size: 16px;
+      line-height: 2.2;
+      letter-spacing: .07em;
+      min-height: 0;
+    }
+
+    .text-link {
+      font-size: 15px;
+      margin-top: 28px;
+    }
+  }
+}
+
+.hall-meta {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  border-top: 1px solid var(--line);
+  padding-top: 15px;
+  margin-top: 18px;
+  font-size: 12px;
+  color: $text-faint;
+  flex-wrap: wrap;
+
+  span + span {
+    border-left: 1px solid var(--line);
+    padding-left: 12px;
+  }
+
+  strong {
+    margin-left: auto;
+    color: var(--green);
+    font-size: 12px;
+    font-weight: 700;
+  }
+
+  small {
+    font-size: 8px;
+    color: #888;
+    font-weight: 400;
+  }
+
+  @include mobile {
+    gap: 8px;
+    font-size: 16px;
+
+    strong {
+      font-size: 14px;
+    }
+
+    small {
+      font-size: 11px;
+    }
+  }
+}
+
+// ── Карточка фотографа ────────────────────────────
+.person-card {
+  background: #f5f4ef;
+}
+
+.person-photo {
+  height: 300px;
+  overflow: hidden;
+  background: #e7e4dc;
+
+  img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 30%;
+    filter: saturate(.8);
+    transition: transform .7s, filter .5s;
+  }
+
+  @include tablet {
+    height: 260px;
+  }
+
+  @include mobile {
+    height: 220px;
+  }
+}
+
+.person-card:hover .person-photo img {
+  transform: scale(1.04);
+  filter: saturate(1);
+}
+
+.person-copy {
+  padding: 23px 22px 26px;
+
+  .eyebrow {
+    font-weight: 700;
+  }
+
+  h3 {
+    font-size: 26px;
+    margin: 10px 0;
+  }
+
+  p {
+    font-size: 14px;
+    line-height: 1.8;
+    color: $text-soft;
+    min-height: 72px;
+  }
+
+  .text-link {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: .16em;
+  }
+
+  @include tablet {
+    padding: 18px;
+  }
+
+  @include mobile {
+    padding: 15px;
+
+    h3 {
+      font-size: 21px;
+    }
+
+    p {
+      font-size: 14px;
+      min-height: 105px;
+    }
+
+    .text-link {
+      font-size: 12px;
+      gap: 6px;
+    }
+  }
+}

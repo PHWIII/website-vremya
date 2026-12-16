@@ -1,0 +1,47 @@
+@use 'variables' as *;
+@use 'mixins' as *;
+
+.quote-section {
+  min-height: 310px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  background: #f2f0e9;
+  position: relative;
+  overflow: hidden;
+  padding: 70px 20px;
+
+  p {
+    @include serif(clamp(29px, 4vw, 48px));
+    line-height: 1.2;
+    position: relative;
+    z-index: 1;
+  }
+
+  em {
+    font-style: italic;
+    color: var(--green);
+    font-weight: 400;
+  }
+
+  > span {
+    font-size: 11px;
+    letter-spacing: .2em;
+    color: var(--green);
+  }
+
+  @include mobile {
+    min-height: 260px;
+    margin-bottom: 70px;
+
+    p {
+      font-size: 34px;
+    }
+
+    > span {
+      font-size: 13px;
+    }
+  }
+}

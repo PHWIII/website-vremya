@@ -1,0 +1,21 @@
+@use 'variables' as *;
+
+@mixin tablet {
+  @media (max-width: #{$bp-tablet}) {
+    @content;
+  }
+}
+
+@mixin mobile {
+  @media (max-width: #{$bp-mobile}) {
+    @content;
+  }
+}
+
+// Засечный шрифт: без межбуквенного интервала, который задан для основного текста
+@mixin serif($size: null) {
+  font-family: var(--serif);
+  font-weight: 400;
+  letter-spacing: 0;
+  @if $size { font-size: $size; }
+}

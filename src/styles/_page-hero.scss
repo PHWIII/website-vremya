@@ -1,0 +1,209 @@
+@use 'variables' as *;
+@use 'mixins' as *;
+
+// Верхний блок внутренних страниц
+.page-hero {
+  position: relative;
+  z-index: 2;
+  overflow: hidden;
+  background: $beige-deep;
+  padding: 105px max(10vw, 30px) 75px;
+  min-height: 430px;
+
+  h1 {
+    font-size: clamp(58px, 7vw, 90px);
+    margin: 28px 0 20px;
+    position: relative;
+    z-index: 2;
+  }
+
+  > p {
+    max-width: 480px;
+    color: $text-soft;
+    font-size: 16px;
+    line-height: 1.9;
+    position: relative;
+    z-index: 2;
+  }
+
+  .section-kicker {
+    position: relative;
+    z-index: 2;
+  }
+
+  // Штора выходит за нижнюю границу блока
+  &:has(.curtain-object) {
+    overflow: visible;
+  }
+
+  @include mobile {
+    padding: 70px 24px 65px;
+    min-height: 380px;
+    background: $beige;
+
+    h1 {
+      font-size: clamp(42px, 17.2vw, 75px);
+      line-height: 1;
+      margin: 25px 0 16px;
+
+      // курсивная строка всегда на своей строке: высота заголовка не зависит от шрифта
+      em {
+        display: block;
+      }
+    }
+
+    // на «Залах» слова курсива идут в столбик («ваших» / «историй»), как на макете
+    &:has(.curtain-object) h1 em {
+      width: min-content;
+    }
+
+    // текст не доходит до PNG справа
+    &:has(.clock-object, .softbox-object, .camera-object) > p {
+      max-width: 270px;
+    }
+
+    // высота блока на мобильной версии по макету
+    &:has(.curtain-object) {
+      min-height: 624px;
+    }
+
+    &:has(.softbox-object) {
+      min-height: 640px;
+    }
+
+    &:has(.camera-object) {
+      min-height: 620px;
+    }
+
+    > p {
+      max-width: 340px;
+      font-size: 17px;
+      line-height: 2.1;
+    }
+
+    // рубрика не ломается: размер шрифта подстраивается под ширину экрана
+    .section-kicker {
+      font-size: clamp(10px, 3.3vw, 14px);
+      letter-spacing: .12em;
+      gap: 10px;
+      // линия всегда посередине между левой и правой частью, одинаковые зазоры
+      justify-content: space-between;
+
+      b {
+        min-width: 0;
+      }
+
+      span {
+        flex: 1 1 14px;
+        min-width: 14px;
+        max-width: 70px;
+        width: auto;
+      }
+    }
+
+    // на «Фотографах» левая часть может уйти на две строки
+    &:has(.softbox-object) .section-kicker b:first-child {
+      white-space: normal;
+      // ширина блока равна ширине самой длинной строки, лишней пустоты слева от линии нет
+      max-width: 9.4em;
+    }
+  }
+}
+
+.booking-hero {
+  min-height: 360px;
+  padding-top: 72px;
+  padding-bottom: 65px;
+
+  h1 {
+    font-size: 68px;
+    margin: 20px 0 13px;
+  }
+
+  @include mobile {
+    min-height: 460px !important;
+    padding-top: 58px;
+
+    h1 {
+      font-size: clamp(40px, 16.8vw, 73px);
+    }
+  }
+}
+
+main {
+  overflow-x: clip;
+}
+
+// Обёртка заголовка: на десктопе не влияет на вёрстку,
+// на мобильной штора привязана к заголовку, а не к верху блока
+.hero-title {
+  display: contents;
+
+  @include mobile {
+    display: block;
+    position: relative;
+    // запас под штору: абзац ниже заголовка не задевает её
+    padding-bottom: 28px;
+  }
+}
+
+// ── PNG-объекты внутренних страниц ────────────────
+// Размеры и положение подобраны по макету, без поворота
+.page-object {
+  position: absolute;
+  z-index: 1;
+  max-width: none;
+  pointer-events: none;
+}
+
+// Штора: огромная, выходит за нижнюю границу блока
+.curtain-object {
+  width: 87vw;
+  left: 46vw;
+  top: -105px;
+
+  @include mobile {
+    width: 540px;
+    // штора начинается правее конца «Залы для» на любой ширине
+    left: max(238px, 63vw);
+    top: -18px;
+  }
+}
+
+// Софтбокс на странице «Фотографы»
+.softbox-object {
+  width: 540px;
+  right: 10vw;
+  top: 28px;
+
+  @include mobile {
+    width: 135px;
+    right: 14px;
+    top: auto;
+    bottom: 0;
+  }
+}
+
+// Камера на странице «О студии»
+.camera-object {
+  width: 50.7vw;
+  right: 0;
+  bottom: 0;
+
+  @include mobile {
+    width: 165px;
+  }
+}
+
+// Часы на странице «Бронирование»
+.clock-object {
+  width: 53vw;
+  right: 4vw;
+  top: -46px;
+
+  @include mobile {
+    width: 330px;
+    right: -150px;
+    top: 290px;
+  }
+}

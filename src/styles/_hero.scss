@@ -1,0 +1,271 @@
+@use 'variables' as *;
+@use 'mixins' as *;
+
+.hero {
+  min-height: 670px;
+  max-width: 1600px;
+  margin: auto;
+  padding: 74px 8.5vw 30px;
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr 1.05fr;
+  gap: 4vw;
+  overflow: hidden;
+  background: linear-gradient(112deg, #fafafa 0%, #f6f5f0 100%);
+
+  h1 {
+    font-size: clamp(58px, 7vw, 100px);
+  }
+
+  @include tablet {
+    padding-left: 6vw;
+    padding-right: 6vw;
+    min-height: 610px;
+  }
+}
+
+.hero-copy {
+  padding-top: 35px;
+  position: relative;
+  z-index: 2;
+
+  > p {
+    max-width: 420px;
+    color: $text-soft;
+    font-size: 16px;
+    line-height: 1.9;
+  }
+}
+
+.hero-actions {
+  display: flex;
+  align-items: center;
+  gap: 30px;
+  margin-top: 34px;
+}
+
+.hero-note {
+  margin-top: 65px;
+  font-size: 11px;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  color: #a3a29b;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.note-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--gold);
+  box-shadow: 0 0 0 4px #d3af3720;
+}
+
+.hero-visual {
+  position: relative;
+  min-height: 510px;
+
+  @include tablet {
+    min-height: 450px;
+  }
+}
+
+.hero-image {
+  position: absolute;
+  inset: 0 7% 25px 6%;
+  overflow: hidden;
+
+  &::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, transparent 55%, rgba(0, 0, 0, .2));
+  }
+
+  img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    animation: heroReveal 1.2s both;
+  }
+}
+
+.hero-stamp {
+  position: absolute;
+  z-index: 2;
+  right: 0;
+  top: 35px;
+  width: 118px;
+  height: 118px;
+  border-radius: 50%;
+  background: var(--green);
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 15px 35px #003d2e35;
+  transform: rotate(9deg);
+
+  small {
+    font-size: 9px;
+    font-weight: 400;
+    letter-spacing: .12em;
+    line-height: 1.7;
+  }
+}
+
+// PNG-объекты: камера и часы
+.decor {
+  position: absolute;
+  z-index: 3;
+  object-fit: contain;
+  filter: drop-shadow(0 15px 14px #0002);
+  pointer-events: none;
+}
+
+.decor-camera {
+  width: clamp(300px, 33vw, 540px);
+  right: -14vw;
+  bottom: -18px;
+}
+
+.decor-clock {
+  width: clamp(140px, 12vw, 180px);
+  left: -75px;
+  bottom: 8px;
+  transform: rotate(-6deg);
+}
+
+.hero-caption {
+  position: absolute;
+  bottom: 0;
+  left: 10%;
+  font-size: 9px;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  color: #8a8982;
+
+  i {
+    display: inline-block;
+    width: 36px;
+    height: 1px;
+    background: var(--gold);
+    vertical-align: middle;
+    margin: 0 12px;
+  }
+}
+
+.hero-bottom {
+  position: absolute;
+  bottom: 22px;
+  left: 8.5vw;
+  right: 8.5vw;
+  display: flex;
+  justify-content: space-between;
+  font-size: 10px;
+  letter-spacing: .17em;
+  color: #a3a29b;
+
+  @include tablet {
+    left: 6vw;
+    right: 6vw;
+  }
+}
+
+@keyframes heroReveal {
+  from {
+    transform: scale(1.08);
+    filter: brightness(.7);
+  }
+
+  to {
+    transform: scale(1);
+    filter: brightness(1);
+  }
+}
+
+@include mobile {
+  .hero {
+    display: flex;
+    flex-direction: column;
+    padding: 54px 24px 80px;
+    gap: 30px;
+    min-height: 0;
+    background: $paper;
+
+    h1 {
+      font-size: clamp(58px, 16vw, 82px);
+      line-height: 1.12;
+      margin: 22px 0 18px;
+    }
+  }
+
+  // Верхний блок с текстом на беж-фоне во всю ширину
+  .hero-copy {
+    margin: -54px -24px 0;
+    padding: 54px 24px 40px;
+    background: $beige;
+
+    > p {
+      font-size: 14.5px;
+      max-width: 100%;
+    }
+  }
+
+  .hero-actions {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 34px;
+    margin-top: 34px;
+  }
+
+  .hero-note {
+    margin-top: 36px;
+  }
+
+  .hero-visual {
+    min-height: 450px;
+    width: 100%;
+  }
+
+  .hero-image {
+    inset: 0 5% 22px 4%;
+  }
+
+  .hero-stamp {
+    width: 100px;
+    height: 100px;
+    top: 15px;
+    right: -2px;
+
+    small {
+      font-size: 8px;
+    }
+  }
+
+  .decor-camera {
+    width: 210px;
+    right: -60px;
+    bottom: 22px;
+  }
+
+  .decor-clock {
+    width: 130px;
+    left: -31px;
+    bottom: 7px;
+  }
+
+  .hero-caption {
+    left: 8%;
+    font-size: 9px;
+  }
+
+  .hero-bottom {
+    left: 24px;
+    right: 24px;
+    bottom: 17px;
+    font-size: 9px;
+  }
+}

@@ -1,0 +1,85 @@
+@use 'variables' as *;
+@use 'mixins' as *;
+
+// Зелёная плашка «Время забронировать»
+.booking-band {
+  min-height: 540px;
+  background: var(--green);
+  color: #fff;
+  position: relative;
+  z-index: 3;
+  padding: 85px 12vw;
+  display: flex;
+  align-items: center;
+
+  h2 {
+    font-size: clamp(56px, 7vw, 88px);
+    margin: 25px 0;
+  }
+
+  h2 em {
+    color: #d8b43c;
+  }
+
+  .eyebrow {
+    color: #fff;
+    font-weight: 400;
+  }
+
+  p {
+    max-width: 430px;
+    color: #e4ece8;
+    font-size: 16px;
+    margin-bottom: 28px;
+  }
+
+  @include mobile {
+    padding: 65px 25px;
+    min-height: 430px;
+
+    // размер зависит от ширины экрана: слово «забронировать» всегда помещается
+    h2 {
+      font-size: min(65px, 12.6vw);
+      line-height: 1.5;
+      margin: 14px 0;
+      max-width: 100%;
+    }
+
+    .eyebrow {
+      font-size: 18px;
+      line-height: 1.25;
+    }
+
+    p {
+      max-width: min(300px, 66vw);
+      font-size: 18px;
+      line-height: 1.9;
+    }
+  }
+}
+
+.band-copy {
+  position: relative;
+  z-index: 2;
+}
+
+// Штатив выходит за нижнюю границу плашки
+.band-object {
+  position: absolute;
+  top: 0;
+  right: 12.6vw;
+  height: 670px;
+  max-width: none;
+  object-fit: contain;
+
+  @include tablet {
+    height: 520px;
+  }
+
+  @include mobile {
+    top: auto;
+    bottom: -78px;
+    right: -60px;
+    height: 347px;
+  }
+}

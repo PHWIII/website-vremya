@@ -1,0 +1,186 @@
+@use 'variables' as *;
+@use 'mixins' as *;
+
+.intro {
+  background: $paper;
+  position: relative;
+  z-index: 2;
+  padding-bottom: 0;
+
+  @include mobile {
+    padding-bottom: 295px;
+  }
+}
+
+.intro-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, .95fr);
+  gap: clamp(32px, 5vw, 76px);
+  align-items: end;
+  margin-top: 36px;
+  width: 100%;
+  max-width: 100%;
+
+  > h2 {
+    min-width: 0;
+    max-width: 100%;
+  }
+
+  > div {
+    min-width: 0;
+    max-width: 560px;
+    padding: 0 0 7px;
+    justify-self: stretch;
+    width: 100%;
+  }
+
+  @include mobile {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 22px;
+    margin-top: 30px;
+
+    > h2 {
+      font-size: clamp(42px, 11vw, 52px);
+      line-height: 1.02;
+    }
+
+    > div {
+      max-width: 100%;
+      padding: 0;
+    }
+  }
+}
+
+.lead {
+  font-size: clamp(16px, 1.25vw, 19px);
+  line-height: 1.85;
+  color: $text-soft;
+  margin-bottom: 25px;
+
+  @include mobile {
+    font-size: 18px;
+    line-height: 2;
+  }
+}
+
+// Цифры и люстра
+.intro-details {
+  margin-top: 100px;
+  border-top: 1px solid var(--gold);
+  display: grid;
+  grid-template-columns: 18% 28.5% minmax(0, 1fr);
+  align-items: stretch;
+  position: relative;
+  min-height: 300px;
+  width: 100%;
+
+  > div:not(.intro-object) {
+    min-width: 0;
+    padding: 27px clamp(12px, 2vw, 28px) 18px;
+    border-right: 1px solid rgba(211, 175, 55, .75);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 7px;
+
+    &:nth-child(3) {
+      border-right: 0;
+      align-items: flex-start;
+      text-align: left;
+      padding-left: 50px;
+    }
+  }
+
+  b {
+    @include serif(clamp(44px, 4.2vw, 64px));
+    line-height: 1;
+    color: var(--green);
+    white-space: nowrap;
+  }
+
+  span {
+    font-size: clamp(12px, 1vw, 14px);
+    line-height: 1.5;
+    color: $text-soft;
+    max-width: 190px;
+  }
+
+  @include mobile {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    margin-top: 62px;
+    min-height: 0;
+
+    > div:not(.intro-object) {
+      padding: 20px 10px 20px 18px;
+      align-items: flex-start;
+      text-align: left;
+      border-right: 0;
+      border-bottom: 1px solid rgba(211, 175, 55, .75);
+
+      &:nth-child(1) {
+        border-right: 1px solid rgba(211, 175, 55, .75);
+      }
+
+      &:nth-child(3) {
+        padding-left: 18px;
+        border-bottom: 0;
+      }
+    }
+
+    b {
+      font-size: clamp(34px, 10vw, 46px);
+    }
+
+    // подписи переносятся внутри своей колонки и не упираются в правый край
+    span {
+      font-size: clamp(11px, 3.4vw, 14px);
+      line-height: 1.45;
+      max-width: 100%;
+      overflow-wrap: break-word;
+      hyphens: auto;
+    }
+  }
+}
+
+.intro-object {
+  grid-column: 3;
+  grid-row: 1;
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 0;
+  height: 0;
+  pointer-events: none;
+  z-index: 3;
+
+  img {
+    position: absolute;
+    top: 0;
+    right: -50px;
+    width: 500px;
+    max-width: none;
+  }
+
+  @include tablet {
+    img {
+      width: 380px;
+      right: -30px;
+    }
+  }
+
+  @include mobile {
+    grid-column: 2;
+    grid-row: 2;
+    position: relative;
+    top: auto;
+    right: auto;
+    width: auto;
+    height: auto;
+
+    img {
+      width: 290px;
+      right: -24px;
+    }
+  }
+}
